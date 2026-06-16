@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MF STORE ELITE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+font-family:'Poppins',sans-serif;
+
+}
+
+body{
+
+background:#050505;
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+/* Background */
+
+body::before{
+
+content:'';
+
+position:fixed;
+
+inset:0;
+
+background:
+
+radial-gradient(circle at 10% 20%,rgba(255,20,147,.15),transparent 25%),
+
+radial-gradient(circle at 90% 10%,rgba(255,0,255,.15),transparent 25%),
+
+radial-gradient(circle at 50% 90%,rgba(255,105,180,.10),transparent 30%);
+
+z-index:-2;
+
+}
+
+/* Particles */
+
+.particle{
+
+position:fixed;
+
+width:4px;
+
+height:4px;
+
+background:#ff69b4;
+
+border-radius:50%;
+
+animation:float 12s linear infinite;
+
+opacity:.6;
+
+z-index:-1;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(100vh);
+
+}
+
+100%{
+
+transform:translateY(-10vh);
+
+}
+
+}
+
+/* Loader */
+
+.loader{
+
+position:fixed;
+
+inset:0;
+
+background:#050505;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+z-index:9999;
+
+}
+
+.loader h1{
+
+font-size:50px;
+
+background:linear-gradient(90deg,#ff1493,#ff69b4,#fff);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+animation:pulse 1.5s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+
+transform:scale(1.05);
+
+}
+
+}
+
+/* Hero */
+
+.hero{
+
+text-align:center;
+
+padding:100px 20px;
+
+}
+
+.logo{
+
+font-size:80px;
+
+font-weight:900;
+
+background:linear-gradient(90deg,#ff1493,#ff69b4,#fff);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+.tag{
+
+display:inline-block;
+
+padding:12px 24px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(10px);
+
+margin-top:20px;
+
+}
+
+.hero p{
+
+max-width:700px;
+
+margin:20px auto;
+
+color:#ddd;
+
+line-height:1.8;
+
+}
+
+.countdown{
+
+margin-top:20px;
+
+font-size:24px;
+
+font-weight:700;
+
+color:#ff69b4;
+
+}
+
+/* Container */
+
+.container{
+
+max-width:1100px;
+
+margin:auto;
+
+padding:20px;
+
+}
+
+/* Glass */
+
+.glass{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:25px;
+
+}
+
+/* UID */
+
+.uid{
+
+padding:25px;
+
+margin-bottom:30px;
+
+}
+
+.uid input{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:15px;
+
+margin:15px 0;
+
+}
+
+.btn{
+
+padding:14px 25px;
+
+border:none;
+
+border-radius:40px;
+
+cursor:pointer;
+
+font-weight:700;
+
+background:linear-gradient(90deg,#ff1493,#ff69b4);
+
+color:white;
+
+}
+
+/* Packages */
+
+.packages{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+gap:20px;
+
+}
+
+.card{
+
+padding:25px;
+
+text-align:center;
+
+cursor:pointer;
+
+position:relative;
+
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 35px rgba(255,20,147,.4);
+
+}
+
+.selected{
+
+outline:3px solid #ff1493;
+
+}
+
+.badge{
+
+position:absolute;
+
+top:10px;
+
+right:10px;
+
+background:#ff1493;
+
+padding:6px 12px;
+
+border-radius:20px;
+
+font-size:11px;
+
+font-weight:800;
+
+}
+
+.price{
+
+font-size:30px;
+
+font-weight:900;
+
+color:#ff69b4;
+
+}
+
+/* Payment */
+
+.payment{
+
+margin-top:30px;
+
+padding:30px;
+
+text-align:center;
+
+}
+
+#selectedPackage{
+
+font-size:22px;
+
+margin-bottom:20px;
+
+color:#ff69b4;
+
+}
+
+.pay-btn{
+
+padding:18px 45px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:800;
+
+background:linear-gradient(90deg,#ff1493,#ff69b4);
+
+color:white;
+
+}
+
+.pay-btn:hover{
+
+transform:scale(1.05);
+
+}
+
+/* Features */
+
+.features{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-bottom:30px;
+
+}
+
+.feature{
+
+padding:25px;
+
+}
+
+.feature h3{
+
+color:#ff69b4;
+
+margin-bottom:10px;
+
+}
+
+footer{
+
+text-align:center;
+
+padding:40px;
+
+color:#aaa;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+
+<h1>MF STORE</h1>
+
+<p>Loading Premium Experience...</p>
+
+</div>
+
+<section class="hero">
+
+<h1 class="logo">MF STORE</h1>
+
+<div class="tag">
+
+🔥 INDIA'S PREMIUM DIAMOND STORE 🔥
+
+</div>
+
+<p>
+
+Instant Top-Up • Trusted Payments • Fast Delivery
+
+<br><br>
+
+Choose your package, verify your UID,
+
+and complete payment securely.
+
+</p>
+
+<div class="countdown" id="countdown"></div>
+
+</section>
+
+<div class="container">
+
+<div class="features">
+
+<div class="glass feature">
+
+<h3>⚡ Instant Delivery</h3>
+
+<p>Fast order processing.</p>
+
+</div>
+
+<div class="glass feature">
+
+<h3>🛡 Secure Payment</h3>
+
+<p>UPI protected transactions.</p>
+
+</div>
+
+<div class="glass feature">
+
+<h3>💎 Best Deals</h3>
+
+<p>Affordable top-up packages.</p>
+
+</div>
+
+<div class="glass feature">
+
+<h3>🔥 Premium Store</h3>
+
+<p>Modern gaming experience.</p>
+
+</div>
+
+</div>
+
+<div class="glass uid">
+
+<h2>Enter UID</h2>
+
+<input type="text" id="uid" placeholder="Enter Free Fire UID">
+
+<button class="btn" onclick="verifyUID()">
+
+VERIFY UID
+
+</button>
+
+<p id="status" style="margin-top:15px;"></p>
+
+</div>
+
+<div class="packages">
+
+<div class="glass card" onclick="selectPackage(this,70,'100 💎')">
+
+100 💎
+
+<div class="price">₹70</div>
+
+</div>
+
+<div class="glass card" onclick="selectPackage(this,120,'200 💎')">
+
+200 💎
+
+<div class="price">₹120</div>
+
+</div>
+
+<div class="glass card" onclick="selectPackage(this,300,'500 💎')">
+
+500 💎
+
+<div class="price">₹300</div>
+
+</div>
+
+<div class="glass card" onclick="selectPackage(this,600,'1000 💎')">
+
+1000 💎
+
+<div class="price">₹600</div>
+
+</div>
+
+<div class="glass card" onclick="selectPackage(this,650,'2000 💎')">
+
+<div class="badge">HOT DEAL</div>
+
+2000 💎
+
+<div class="price">₹650</div>
+
+</div>
+
+<div class="glass card" onclick="selectPackage(this,800,'3000 💎')">
+
+<div class="badge">BEST VALUE</div>
+
+3000 💎
+
+<div class="price">₹800</div>
+
+</div>
+
+</div>
+
+<div class="glass payment">
+
+<div id="selectedPackage">
+
+Select a package
+
+</div>
+
+<button class="pay-btn" onclick="payNow()">
+
+PAY NOW
+
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 MF STORE ELITE
+
+</footer>
+
+<script>
+
+// Loader
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.display="none";
+
+},1800);
+
+// Particles
+
+for(let i=0;i<50;i++){
+
+let p=document.createElement("div");
+
+p.className="particle";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.animationDuration=(8+Math.random()*8)+"s";
+
+document.body.appendChild(p);
+
+}
+
+// UID Verify
+
+function verifyUID(){
+
+let uid=document.getElementById("uid").value;
+
+let status=document.getElementById("status");
+
+if(uid.length>=6){
+
+status.innerHTML="✅ UID Verified";
+
+status.style.color="lime";
+
+}else{
+
+status.innerHTML="❌ Invalid UID";
+
+status.style.color="red";
+
+}
+
+}
+
+// Package Select
+
+let selectedPrice=0;
+
+function selectPackage(el,price,name){
+
+document.querySelectorAll(".card").forEach(card=>{
+
+card.classList.remove("selected");
+
+});
+
+el.classList.add("selected");
+
+selectedPrice=price;
+
+document.getElementById("selectedPackage").innerHTML=
+
+"Selected: "+name+" | ₹"+price;
+
+}
+
+// Payment
+
+function payNow(){
+
+if(selectedPrice===0){
+
+alert("Please select a package");
+
+return;
+
+}
+
+window.location.href=
+
+"upi://pay?pa=bhartispaceresearchorganizatio@oksbi&pn=MF STORE&am="+selectedPrice+"&cu=INR";
+
+}
+
+// Countdown
+
+const target=new Date();
+
+target.setDate(target.getDate()+7);
+
+setInterval(()=>{
+
+const diff=target-new Date();
+
+const d=Math.floor(diff/86400000);
+
+const h=Math.floor(diff/3600000)%24;
+
+const m=Math.floor(diff/60000)%60;
+
+const s=Math.floor(diff/1000)%60;
+
+document.getElementById("countdown").innerHTML=
+
+"⏳ Special Offer Ends In: "+d+"d "+h+"h "+m+"m "+s+"s";
+
+},1000);
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
